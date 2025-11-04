@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifetech Solutions - Transforming Diagnostics</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta2/css/all.min.css" integrity="sha512-YWzhKL2whUzgiheMoBFwW8CKV4qpHQAEuvilg9FAn5VJUDwKZZxkJNuGM4XkWuk94WCrrwslk8yWNGmY1EduTA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- custom css -->
+    <style>
+        /* variables */
+        :root{
+            --sky-blue-color: #4FC3F7;
+            --light-green-color: #81C784;
+            --dark-color: #202020;
+            --light-gray: #dedede;
+            --dark-gray: #a1a1a0;
+            --light-color: #fff;
+            --poppins-font: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease-in-out;
+            --box-shadow: 0 0 15px 2px rgba(0, 0, 0, 0.1)!important;
+        }
+
+        /* some resets */
+        *{
+            padding: 0;
+            margin: 0;
+            -webkit-box-sizing: border-box;
+                    box-sizing: border-box;
+        }
+        html{
+            font-size: 10px;
+            scroll-behavior: smooth;
+        }
+        body{
+            font-size: 1.6rem;
+            line-height: 1.6;
+            font-family: var(--poppins-font);
+        }
+        img{
+            width: 100%;
+            display: block;
+        }
+        ul{
+            list-style: none;
+        }
+        a{
+            text-decoration: none;
+            color: var(--dark-color);
+        }
+        .bg-blue{
+            background-color: var(--sky-blue-color);
+        }
+        .bg-green{
+            background-color: var(--light-green-color);
+        }
+        .bg-white{
+            background-color: var(--light-color);
+        }
+        .text-blue{
+            color: var(--sky-blue-color);
+        }
+        .text-green{
+            color: var(--light-green-color);
+        }
+        .text-white{
+            color: var(--light-color);
+        }
+
+        /* button */
+        .btn, button{
+            border: none;
+            cursor: pointer;
+        }
+        .btn{
+            padding: .9rem 4rem;
+            border-radius: 3rem;
+            display: inline-block;
+            background-color: var(--light-color);
+            font-weight: 500;
+            -webkit-box-shadow: 0 0 7px 2px rgba(0, 0, 0, 0.1);
+                    box-shadow: 0 0 7px 2px rgba(0, 0, 0, 0.1);
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+        }
+        .btn-white{
+            color: var(--sky-blue-color);
+        }
+        .btn-light-blue{
+            background-color: var(--sky-blue-color);
+            color: var(--light-color);
+        }
+        .btn-green{
+            background-color: var(--light-green-color);
+            color: var(--light-color);
+        }
+        .btn-group{
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+                flex-wrap: wrap;
+            -webkit-box-align: center;
+                -ms-flex-align: center;
+                    align-items: center;
+        }
+        .btn-group .btn{
+            width: 100%;
+        }
+        .btn-group .btn:first-child{
+            margin-bottom: 2rem;
+        }
+        .btn:hover{
+            -webkit-box-shadow: var(--box-shadow);
+                    box-shadow: var(--box-shadow);
+            transform: translateY(-2px);
+        }
+
+        .container{
+            max-width: 95vw;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .flex{
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-align: center;
+                -ms-flex-align: center;
+                    align-items: center;
+            -webkit-box-pack: center;
+                -ms-flex-pack: center;
+                    justify-content: center;
+        }
+        .grid{
+            display: grid;
+        }
+        input, textarea{
+            outline: 0;
+        }
+        .lead{
+            font-size: 25px;
+            text-transform: capitalize;
+        }
+        h1, h2, h3{
+            text-transform: capitalize;
+            margin-top: 0;
+            line-height: 1.3;
+        }
+        .text{
+            opacity: 0.9;
+        }
+        .text-md{
+            font-size: 1.5rem;
+        }
+        .text-lg{
+            font-size: 2rem;
+            font-weight: 500;
+        }
+        .text-sm{
+            font-size: 1.3rem;
+        }
+        .py{
+            padding: 10.9rem 0;
+        }
+        .text-center{
+            text-align: center;
+        }
+
+        /* header */
+        .header{
+            min-height: 100vh;
+        }
+        .navbar{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 0;
+            z-index: 999;
+            background-color: var(--light-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .navbar .container{
+            -webkit-box-pack: justify;
+                -ms-flex-pack: justify;
+                    justify-content: space-between;
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 2.2rem;
+        }
+        .navbar-logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+        .navbar-show-btn, .navbar-hide-btn{
+            background-color: transparent;
+            width: 30px;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            color: var(--dark-color);
+        }
+        button[class ^= navbar]:hover{
+            -webkit-transform: scale(1.1);
+                -ms-transform: scale(1.1);
+                    transform: scale(1.1);
+        }
+
+        .navbar-collapse{
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            padding: 8rem 3rem;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-orient: vertical;
+            -webkit-box-direction: normal;
+                -ms-flex-direction: column;
+                    flex-direction: column;
+            -webkit-box-pack: justify;
+                -ms-flex-pack: justify;
+                    justify-content: space-between;
+            -webkit-box-shadow: -3px 0 10px 4px rgba(0, 0, 0, 0.1);
+                    box-shadow: -3px 0 10px 4px rgba(0, 0, 0, 0.1);
+            -webkit-transform: translateX(110%);
+                -ms-transform: translateX(110%);
+                    transform: translateX(110%);
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            z-index: 1000;
+            background-color: var(--light-color);
+        }
+        /* navbar show class */
+        .navbar-show{
+            -webkit-transform: translateX(0);
+                -ms-transform: translateX(0);
+                    transform: translateX(0);
+        }
+        .navbar-hide-btn{
+            position: absolute;
+            right: 2rem;
+            top: 4.5rem;
+        }
+        .nav-item{
+            margin: 1.4rem 0;
+        }
+        .nav-link{
+            opacity: 0.8;
+            font-weight: 600;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            display: inline-block;
+            color: var(--dark-color);
+        }
+        .nav-link:hover{
+            opacity: 1;
+            color: var(--sky-blue-color);
+            -webkit-transform: translateX(10px);
+                -ms-transform: translateX(10px);
+                    transform: translateX(10px);
+        }
+
+        /* header inner */
+        .header-inner{
+            padding-top: 16rem;
+            background: linear-gradient(135deg, var(--sky-blue-color), var(--light-green-color));
+        }
+        .header-inner-left h1{
+            font-size: 4rem;
+            font-weight: 300;
+            margin-bottom: 0;
+        }
+        .header-inner-left h1 span{
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .header-inner-left .lead{
+            opacity: 0.9;
+        }
+        .header-inner-left .text{
+            margin: 5.8rem 0;
+            max-width: 500px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        .header-inner-left .btn-group{
+            -webkit-box-pack: center;
+                -ms-flex-pack: center;
+                    justify-content: center;
+        }
+        .header-inner-right{
+            margin-top: 6rem;
+        }
+        .header-inner-right img{
+            max-width: 520px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* about section */
+        .section-head h2{
+            font-size: 4rem;
+            font-weight: 500;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .border-line{
+            height: .4rem;
+            width: 100px;
+            margin: 0 auto 3rem auto;
+            background-color: var(--light-green-color);
+            border-radius: 2px;
+        }
+        .about-left{
+            margin-bottom: 6rem;
+            text-align: center;
+        }
+        .about-right{
+            margin-top: 16.8rem;
+        }
+        .about-left .text{
+            margin: 5.6rem auto;
+            line-height: 2.3;
+            text-align: center;
+        }
+        .about .btn-white{
+            color: var(--dark-gray);
+        }
+        .about-right .img{
+            width: 100%;
+            max-width: 537px;
+            position: relative;
+        }
+        .about-right img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+         /* products section */
+        .products {
+            background-color: #f8f9fa;
+        }
+        .products-inner {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+        .product-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            background-color: white;
+        }
+        .product-item:hover {
+            transform: translateY(-5px);
+        }
+        .product-img {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(79, 195, 247, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            padding: 2rem;
+        }
+        .product-item:hover .product-overlay {
+            opacity: 1;
+        }
+        .product-item:hover .product-img img {
+            transform: scale(1.1);
+        }
+        .product-info {
+            color: white;
+            text-align: center;
+        }
+        .product-info h3 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        .product-info p {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .product-info ul {
+            text-align: left;
+            margin-top: 1rem;
+        }
+        .product-info li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        .product-info li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--light-green-color);
+        }
+
+        /* services section */
+        .services .section-head .text-lg{
+            color: var(--dark-gray);
+            margin-top: -2rem;
+        }
+        .line-art{
+            max-width: 240px;
+            margin: auto;
+        }
+        .line-art img{
+            width: 30px;
+        }
+        .line-art div{
+            width: 100px;
+            height: 2px;
+            background-color: var(--light-gray);
+        }
+        .services-inner{
+            padding: 6rem 0;
+        }
+        .service-item{
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            background: white;
+            border-top: 4px solid var(--sky-blue-color);
+        }
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .service-item:last-child{
+            margin-bottom: 0;
+        }
+        .service-item .icon img{
+            width: 80px;
+            margin: auto;
+        }
+        .service-item h3{
+            margin: 5rem 0;
+            opacity: 0.9;
+            color: var(--sky-blue-color);
+        }
+        .service-item .text {
+            color: var(--dark-color);
+        }
+
+        /* why choose us section */
+        .why-choose-us {
+            padding: 8rem 0;
+            background-color: #f8f9fa;
+        }
+        .benefits-list {
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .benefit-item:hover {
+            transform: translateX(5px);
+        }
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--sky-blue-color);
+            margin-right: 2rem;
+        }
+
+        /* contact section */
+        .contact-left{
+            margin-bottom: 6rem;
+            height: 100%;
+        }
+        .contact-left iframe{
+            width: 100%;
+            height: 100%;
+            -o-object-fit: cover;
+               object-fit: cover;
+            border-radius: 10px;
+        }
+        .contact-right{
+            padding: 5rem 4rem;
+            background: linear-gradient(135deg, var(--sky-blue-color), var(--light-green-color));
+            border-radius: 10px;
+        }
+        .contact-right form{
+            margin-top: 5rem;
+        }
+        .form-element .form-control{
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            outline: 0;
+            padding: 1rem 1.6rem;
+            margin-bottom: 1.6rem;
+            color: var(--light-color);
+            border-radius: 5px;
+        }
+        .form-element .form-control::placeholder{
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .btn-submit{
+            margin-top: 4rem;
+        }
+        .btn-submit i{
+            margin-right: 2rem;
+        }
+
+        /* footer */
+        .footer{
+            background: linear-gradient(135deg, var(--sky-blue-color), var(--light-green-color));
+        }
+        .footer-item{
+            margin-bottom: 6rem;
+        }
+        .footer-item:last-child{
+            margin-bottom: 0;
+        }
+        .footer-head{
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 2.4rem;
+            margin-bottom: 4rem;
+            color: white;
+        }
+        .footer-item .icon{
+            width: 120px;
+            margin: auto;
+        }
+        .footer-item .text{
+            padding: 3rem 0;
+            max-width: 500px;
+            margin-right: auto;
+            margin-left: auto;
+            color: white;
+        }
+        .footer-item address{
+            font-size: 1.5rem;
+            font-style: normal;
+        }
+        .footer-item .tags-list{
+            -ms-flex-wrap: wrap;
+                flex-wrap: wrap;
+        }
+        .footer-item .tags-list li{
+            margin: .5rem 1rem;
+            padding: .5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: .4rem;
+        }
+        .footer-item a{
+            margin-bottom: 1rem;
+            display: inline-block;
+            -webkit-transition: var(--transition);
+            -o-transition: var(--transition);
+            transition: var(--transition);
+            color: white;
+        }
+        .footer-item a:hover{
+            color: var(--light-gray);
+        }
+        .footer-item:last-child .text{
+            padding-top: 0;
+        }
+        .footer-item .appointment-info li{
+            margin: 1rem 0;
+            color: white;
+        }
+        .footer-item .appointment-info li span{
+            margin-left: 1rem;
+        }
+        .footer-links{
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 4.5rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        /* Media Queries */
+        @media(min-width: 450px){
+            .navbar-collapse{
+                width: 320px;
+            }
+            .btn-group .btn{
+                width: auto;
+            }
+            .btn-group .btn:first-child{
+                margin-right: 48px;
+                margin-bottom: 0;
+            }
+        }
+
+        @media(min-width: 768px){
+            .header-inner-left h1{
+                font-size: 5.7rem;
+            }
+            .services-inner{
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .products-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-inner{
+                grid-template-columns: repeat(2, 1fr);
+                -webkit-column-gap: 6rem;
+                   -moz-column-gap: 6rem;
+                        column-gap: 6rem;
+            }
+            .footer-inner{
+                text-align: left;
+            }
+            .footer-item .icon, .footer-item .text{
+                margin-left: 0;
+            }
+            .footer-item .tags-list{
+                -webkit-box-pack: start;
+                    -ms-flex-pack: start;
+                        justify-content: flex-start;
+            }
+        }
+
+        @media(min-width: 992px){
+            .header-inner{
+                padding-top: 3.2rem;
+            }
+            .header-inner .container{
+                grid-template-columns: 545px auto;
+                -webkit-box-align: center;
+                    -ms-flex-align: center;
+                        align-items: center;
+                height: calc(100vh - 32px);
+                position: relative;
+            }
+            .header-inner-left{
+                text-align: left;
+            }
+            .header-inner-left .text{
+                margin-left: 0;
+            }
+            .header-inner-left .btn-group{
+                -webkit-box-pack: start;
+                    -ms-flex-pack: start;
+                        justify-content: start;
+            }
+            .header-inner-right img{
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                padding-left: 5rem;
+            }
+            .about-inner .container{
+                grid-template-columns: repeat(2, 1fr);
+                -webkit-column-gap: 3rem;
+                   -moz-column-gap: 3rem;
+                        column-gap: 3rem;
+            }
+            .about-left{
+                text-align: center;
+                margin-bottom: 0;
+            }
+            .about-left .section-head h2{
+                text-align: center;
+            }
+            .about-right{
+                margin-left: auto;
+                margin-top: 11.2rem;
+            }
+            .products-inner {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .services-inner{
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .service-item{
+                margin-bottom: 0;
+            }
+            .contact .container{
+                grid-template-columns: repeat(2, 1fr);
+                -webkit-column-gap: 2.4rem;
+                   -moz-column-gap: 2.4rem;
+                        column-gap: 2.4rem;
+            }
+        }
+
+        @media(min-width: 1200px){
+            .navbar-show-btn, .navbar-hide-btn{
+                display: none;
+            }
+            .navbar-collapse{
+                -webkit-transform: translateX(0);
+                    -ms-transform: translateX(0);
+                        transform: translateX(0);
+                position: relative;
+                -webkit-box-orient: horizontal;
+                -webkit-box-direction: normal;
+                    -ms-flex-direction: row;
+                        flex-direction: row;
+                -webkit-box-pack: end;
+                    -ms-flex-pack: end;
+                        justify-content: flex-end;
+                -webkit-box-align: center;
+                    -ms-flex-align: center;
+                        align-items: center;
+                width: 100%;
+                height: auto;
+                padding: 0;
+                background-color: transparent;
+                -webkit-box-shadow: none;
+                        box-shadow: none;
+                -webkit-transition: none;
+                -o-transition: none;
+                transition: none;
+            }
+            .navbar-nav{
+                display: -webkit-box;
+                display: -ms-flexbox;
+                display: flex;
+            }
+            .nav-item{
+                margin: 0;
+                margin-left: 3.5rem;
+            }
+            .nav-link{
+                color: var(--dark-color);
+                opacity: 1;
+                font-weight: 500;
+                position: relative;
+            }
+            .nav-link::after{
+                content: "";
+                position: absolute;
+                top: 100%;
+                left: 0;
+                height: 2px;
+                width: 0;
+                background-color: var(--sky-blue-color);
+                opacity: 0;
+                -webkit-transition: var(--transition);
+                -o-transition: var(--transition);
+                transition: var(--transition);
+            }
+            .nav-link:hover{
+                -webkit-transform: none;
+                    -ms-transform: none;
+                        transform: none;
+                color: var(--sky-blue-color);
+            }
+            .nav-link:hover::after{
+                opacity: 1;
+                width: 100%;
+            }
+            .header-inner-right{
+                width: 100%;
+            }
+            .header-inner-right img{
+                padding-left: 0;
+                max-width: 647px;
+            }
+            .footer-inner{
+                grid-template-columns: repeat(4, 1fr);
+                -webkit-column-gap: 6rem;
+                   -moz-column-gap: 6rem;
+                        column-gap: 6rem;
+            }
+        }
+
+        @media(min-width: 1480px){
+            /* general */
+            .container{
+                max-width: 81vw;
+            }
+        }
+
+        /* transition and animation stopper */
+        .resize-animation-stopper *{
+            -webkit-animation: none!important;
+                    animation: none!important;
+            -webkit-transition: none!important;
+            -o-transition: none!important;
+            transition: none!important;
+        }
+
+        /* Ensure sections have proper spacing for navbar */
+        section {
+            scroll-margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header class = "header">
+        <nav class = "navbar bg-white">
+            <div class = "container flex">
+                <a href = "index.html" class = "navbar-brand">
+                    <img src="image.jpg" alt="Lifetech Solutions Logo" style="height: 100px; width: 180px ; class="navbar-logo">
+                </a>
+                <button type = "button" class = "navbar-show-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class = "navbar-collapse bg-white">
+                    <button type = "button" class = "navbar-hide-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <ul class = "navbar-nav">
+                        <li class = "nav-item">
+                            <a href = "#home" class = "nav-link">Home</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href = "#about" class = "nav-link">About</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href = "#products" class = "nav-link">Products</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href = "#services" class = "nav-link">Services</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href = "#why-choose-us" class = "nav-link">Why Choose Us</a>
+                        </li>
+                        <li class = "nav-item">
+                            <a href = "#contact" class = "nav-link">Contact</a>
+                        </li>
+                    </ul>
+                </div> 
+            </div>
+        </nav>
+
+        <div id="home" class = "header-inner text-white text-center">
+            <div class = "container grid">
+                <div class = "header-inner-left">
+                    <h1>Transforming Diagnostics with <span>Precision and Innovation</span></h1>
+                    <p class = "lead">Delivering Real-Time PCR kits, machines, and end-to-end technical support for accurate and faster diagnostics.</p>
+                    <div class = "btn-group">
+                        <a href = "#contact" class = "btn btn-white">Get in Touch</a>
+                    </div>
+                </div>
+                <div class = "header-inner-right">
+                    <img src = "https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="PCR Machine">
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- end of header -->
+
+    <main>
+        <!-- about section -->
+        <section id = "about" class = "about py">
+            <div class = "about-inner">
+                <div class = "container grid">
+                    <div class = "about-left text-center">
+                        <div class = "section-head">
+                            <h2>Who We Are</h2>
+                            <div class = "border-line"></div>
+                        </div>
+                        <p class = "text text-lg">Lifetech Solutions is a partnership firm dedicated to upgrading India's healthcare diagnostics ecosystem. We supply high-quality Real-Time PCR kits and machines, and offer technical support, installation, and training to hospitals and diagnostic laboratories — enabling early, accurate, and reliable disease detection.</p>
+                    </div>
+                    <div class = "about-right flex">
+                        <div class = "img">
+                            <img src = "https://t4.ftcdn.net/jpg/02/11/04/53/360_F_211045328_HnemU2NVFNwDWnQtDi5JHeHVhMV1jTOr.jpg" alt="Laboratory">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- end of about section -->
+
+        <!-- products section -->
+        <section id="products" class="products py">
+            <div class="container">
+                <div class="section-head text-center">
+                    <h2>Our Products</h2>
+                    <div class="border-line"></div>
+                    <p class="text text-lg">High-quality diagnostic equipment and supplies</p>
+                </div>
+                <div class="products-inner grid">
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="PCR Machine Model A">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>PCR Machine Model A</h3>
+                                    <p>High-precision thermal cycler with advanced temperature control for accurate DNA amplification.</p>
+                                    <ul>
+                                        <li>96-well capacity</li>
+                                        <li>Touchscreen interface</li>
+                                        <li>Rapid cycling technology</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Real-Time PCR Kit">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Real-Time PCR Kit</h3>
+                                    <p>Comprehensive kit for sensitive and specific nucleic acid detection.</p>
+                                    <ul>
+                                        <li>Room temperature storage</li>
+                                        <li>High sensitivity</li>
+                                        <li>Multiple target detection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://torontech.com/wp-content/uploads/2024/06/AdobeStock_42888991-scaled.webp" alt="Centrifuge System">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Centrifuge System</h3>
+                                    <p>High-speed centrifuge for sample preparation and separation.</p>
+                                    <ul>
+                                        <li>Digital speed control</li>
+                                        <li>Multiple rotor options</li>
+                                        <li>Safety lock system</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://img.medicalexpo.com/images_me/photo-mg/84611-12005836.jpg" alt="Microplate Reader">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Microplate Reader</h3>
+                                    <p>Automated reader for high-throughput analysis of samples.</p>
+                                    <ul>
+                                        <li>Multiple detection modes</li>
+                                        <li>User-friendly software</li>
+                                        <li>Rapid scanning capability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://www.geneodx.com/upload/image/20221214/20221214091515_67210.png" alt="Nucleic Acid Extractor">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Nucleic Acid Extractor</h3>
+                                    <p>Automated system for efficient DNA/RNA extraction.</p>
+                                    <ul>
+                                        <li>High yield extraction</li>
+                                        <li>Multiple sample capacity</li>
+                                        <li>Minimal hands-on time</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://denagene.com/uploads/cms/article/64a212c9-8bfa-4a9e-bba4-9d98cd043bbc/42139458-c549-437b-a2ab-2da9b22c4ab2.webp" alt="Gel Documentation System">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Gel Documentation System</h3>
+                                    <p>Complete system for imaging and analyzing DNA gels.</p>
+                                    <ul>
+                                        <li>High-resolution camera</li>
+                                        <li>UV transillumination</li>
+                                        <li>Analysis software included</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Binder_CB_210_incubator_interior.jpg" alt="Laboratory Incubator">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Laboratory Incubator</h3>
+                                    <p>Precision temperature control for cell culture and microbiological applications.</p>
+                                    <ul>
+                                        <li>Digital temperature control</li>
+                                        <li>Forced air circulation</li>
+                                        <li>CO2 option available</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://www.labortechnik.com/sites/default/files/styles/wide/public/2025-03/uvc-tm-airclean-workstation.png?itok=BAu2vr77" alt="PCR Workstation">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>PCR Workstation</h3>
+                                    <p>Contaminated-free environment for sensitive molecular biology work.</p>
+                                    <ul>
+                                        <li>UV sterilization</li>
+                                        <li>HEPA filtration</li>
+                                        <li>Ergonomic design</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item">
+                        <div class="product-img">
+                            <img src="https://elokarsa.com/wp-content/uploads/2020/04/Laboratory-Refrigerators-2.png" alt="Laboratory Freezer">
+                            <div class="product-overlay">
+                                <div class="product-info">
+                                    <h3>Laboratory Freezer</h3>
+                                    <p>Ultra-low temperature storage for sensitive reagents and samples.</p>
+                                    <ul>
+                                        <li>-80°C capability</li>
+                                        <li>Digital temperature display</li>
+                                        <li>Alarm system</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- services section -->
+        <section id = "services" class = "services py">
+            <div class = "container">
+                <div class = "section-head text-center">
+                    <h2 class = "lead">Our Services</h2>
+                    <p class = "text text-lg">Comprehensive solutions for modern diagnostic laboratories</p>
+                    <div class = "line-art flex">
+                        <div></div>
+                        <img src = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjUwIiByPSI4IiBmaWxsPSIjMTZjNWZmIi8+PGNpcmNsZSBjeD0iNDAiIGN5PSI1MCIgcj0iOCIgZmlsbD0iIzE2YzVmZiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTAiIHI9IjgiIGZpbGw9IiMxNmM1ZmYiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjUwIiByPSI4IiBmaWxsPSIjMTZjNWZmIi8+PC9zdmc+" alt="dots">
+                        <div></div>
+                    </div>
+                </div>
+                <div class = "services-inner text-center grid">
+                    <article class = "service-item">
+                        <div class = "icon">
+                            <i class="fas fa-vial fa-3x text-blue"></i>
+                        </div>
+                        <h3>Real-Time PCR Kits</h3>
+                        <p class = "text text-sm">High-sensitivity molecular diagnostics kits for accurate and reliable test results in various applications.</p>
+                    </article>
+
+                    <article class = "service-item">
+                        <div class = "icon">
+                            <i class="fas fa-microchip fa-3x text-blue"></i>
+                        </div>
+                        <h3>PCR Machines & Accessories</h3>
+                        <p class = "text text-sm">Reliable and precise instruments designed for modern diagnostic laboratories with advanced features.</p>
+                    </article>
+
+                    <article class = "service-item">
+                        <div class = "icon">
+                            <i class="fas fa-tools fa-3x text-blue"></i>
+                        </div>
+                        <h3>Technical Support & Training</h3>
+                        <p class = "text text-sm">Comprehensive installation, troubleshooting services, and hands-on workshops for lab professionals.</p>
+                    </article>
+
+                    <article class = "service-item">
+                        <div class = "icon">
+                            <i class="fas fa-cogs fa-3x text-blue"></i>
+                        </div>
+                        <h3>Customized Solutions</h3>
+                        <p class = "text text-sm">Tailored product recommendations and configurations to meet specific laboratory requirements and workflows.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- end of services section -->
+
+        <!-- why choose us section -->
+        <section id="why-choose-us" class="why-choose-us">
+            <div class="container">
+                <div class="section-head text-center">
+                    <h2>Our Value Proposition</h2>
+                    <div class="border-line"></div>
+                </div>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Improving healthcare outcomes with faster diagnosis</h3>
+                            <p class="text">Our solutions enable quicker and more accurate test results, leading to better patient outcomes.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Bridging the gap between technology providers & labs</h3>
+                            <p class="text">We connect cutting-edge diagnostic technology with the laboratories that need it most.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Training and upskilling lab professionals</h3>
+                            <p class="text">Comprehensive training programs to ensure your team can maximize the potential of our solutions.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <h3>Scalable solutions to serve multiple cities and states</h3>
+                            <p class="text">Our services and support network extend across India, ensuring consistent quality wherever you are.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- contact section -->
+        <section id = "contact" class = "contact py">
+            <div class = "container grid">
+                <div class = "contact-left">
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d365.43081591301086!2d88.40621258548198!3d22.60483014158048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275fbf48e25c7%3A0x284f3c2f78ef0d4d!2s310%2C%20Block%20A%2C%20Patipukur%2C%20Kolkata%2C%20West%20Bengal%20700089!5e0!3m2!1sen!2sin!4v1762145300864!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class = "contact-right text-white text-center">
+                    <div class = "contact-head">
+                        <h3 class = "lead">Get in Touch</h3>
+                        <p class = "text text-md">Reach out to us for inquiries, quotes, or support</p>
+                    </div>
+                    <div class="contact-info text-left" style="margin: 3rem 0;">
+                        <p><i class="fas fa-map-marker-alt"></i> Registered Office: 310, Block A, Patipukur, Kolkata, West Bengal 700089</p>
+                        <p><i class="fas fa-phone"></i> +91 62911 52431</p>
+                        <p><i class="fab fa-whatsapp"></i> +91 62911 52431</p>
+                        <p><i class="fas fa-envelope"></i> info@lifetechsolutions.com</p>
+                    </div>
+                    <form id="contact-form">
+                        <div class = "form-element">
+                            <input type = "text" class = "form-control" placeholder="Your name" required>
+                        </div>
+                        <div class = "form-element">
+                            <input type = "email" class = "form-control" placeholder="Your email" required>
+                        </div>
+                        <div class = "form-element">
+                            <textarea rows = "5" placeholder="Your Message" class = "form-control" required></textarea>
+                        </div>
+                        <button type = "submit" class = "btn btn-white btn-submit">
+                            <i class = "fas fa-arrow-right"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- end of contact section -->
+    </main>
+
+    <!-- footer  -->
+    <footer id = "footer" class = "footer text-center">
+        <div class = "container">
+            <div class = "footer-inner text-white py grid">
+                <div class = "footer-item">
+                    <h3 class = "footer-head">about us</h3>
+                    <div class = "icon">
+                        <img src="image.jpg" alt="Lifetech Solutions Logo" style="height: 100px; width: 180px;">
+                    </div>
+                    <p class = "text text-md">Lifetech Solutions is dedicated to transforming India's healthcare diagnostics with precision technology and comprehensive support.</p>
+                </div>
+
+                <div class = "footer-item">
+                    <h3 class = "footer-head">Quick Links</h3>
+                    <ul>
+                        <li><a href = "#home" class = "text-white">Home</a></li>
+                        <li><a href = "#about" class = "text-white">About Us</a></li>
+                        <li><a href = "#products" class = "text-white">Products</a></li>
+                        <li><a href = "#contact" class = "text-white">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class = "footer-item">
+                    <h3 class = "footer-head">Our Services</h3>
+                    <ul>
+                        <li><a href = "#services" class = "text-white">PCR Kits</a></li>
+                        <li><a href = "#services" class = "text-white">PCR Machines</a></li>
+                        <li><a href = "#services" class = "text-white">Technical Support</a></li>
+                        <li><a href = "#services" class = "text-white">Training Programs</a></li>
+                    </ul>
+                </div>
+
+                <div class = "footer-item">
+                    <h3 class = "footer-head">contact info</h3>
+                    <ul class = "appointment-info">
+                        <li>
+                            <i class = "fas fa-map-marker-alt"></i>
+                            <span>310, Block A, Patipukur, Kolkata, West Bengal 700089</span>
+                        </li>
+                        <li>
+                            <i class = "fas fa-phone"></i>
+                            <span>+91 62911 52431</span>
+                        </li>
+                        <li>
+                            <i class = "fas fa-envelope"></i>
+                            <span>info@lifetechsolutions.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class = "footer-links">
+                <p class="text text-md">© 2025 Lifetech Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- end of footer  -->
+
+    <!-- custom js -->
+    <script>
+        // navbar toggling
+        const navbarShowBtn = document.querySelector('.navbar-show-btn');
+        const navbarCollapseDiv = document.querySelector('.navbar-collapse');
+        const navbarHideBtn = document.querySelector('.navbar-hide-btn');
+
+        navbarShowBtn.addEventListener('click', function(){
+            navbarCollapseDiv.classList.add('navbar-show');
+        });
+        navbarHideBtn.addEventListener('click', function(){
+            navbarCollapseDiv.classList.remove('navbar-show');
+        });
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    navbarCollapseDiv.classList.remove('navbar-show');
+                    
+                    // Get the target section ID
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        // Calculate the offset to account for fixed navbar
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPosition = targetSection.offsetTop - navbarHeight;
+                        
+                        // Smooth scroll to the target section
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // stopping all animation and transition
+        let resizeTimer;
+        window.addEventListener('resize', () =>{
+            document.body.classList.add('resize-animation-stopper');
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                document.body.classList.remove('resize-animation-stopper');
+            }, 400);
+        });
+    </script>
+</body>
+</html>
